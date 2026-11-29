@@ -196,16 +196,22 @@ jobs:
           echo "✅ Tag created and pushed"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ needs.prepare-release.outputs.tag }}
-          name: "Release v${{ needs.prepare-release.outputs.version }}"
-          body: ${{ needs.prepare-release.outputs.release-notes }}
-          draft: ${{ github.event.inputs.draft }}
-          prerelease: ${{ github.event.inputs.prerelease }}
-          generate_release_notes: false  # We generate our own
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.prepare-release.outputs.tag }}
+          RELEASE_TITLE: Release v${{ needs.prepare-release.outputs.version }}
+          RELEASE_NOTES: ${{ needs.prepare-release.outputs.release-notes }}
+          IS_DRAFT: ${{ github.event.inputs.draft }}
+          IS_PRERELEASE: ${{ github.event.inputs.prerelease }}
+        run: |
+          args=(--title "$RELEASE_TITLE" --notes "$RELEASE_NOTES")
+          if [ "$IS_DRAFT" = "true" ]; then
+            args+=(--draft)
+          fi
+          if [ "$IS_PRERELEASE" = "true" ]; then
+            args+=(--prerelease)
+          fi
+          gh release create "$TAG" "${args[@]}"
 
       - name: Summary
         run: |
