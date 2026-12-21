@@ -1,4 +1,4 @@
-# Citation Sync GitHub Action
+# citation-sync: keep CITATION.cff in sync with pyproject.toml
 
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/recite/citation-sync)
 ![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-citation-sync)
