@@ -4,7 +4,7 @@
 [project]
 name = "citation-sync"
 version = "0.3.0"
-description = "A GitHub Action that automatically synchronizes Citation File Format (CFF) files with PEP 621 metadata from pyproject.toml"
+description = "GitHub Action that keeps CITATION.cff in sync with pyproject.toml metadata"
 authors = [
     {name = "Gaurav Sood"}
 ]
